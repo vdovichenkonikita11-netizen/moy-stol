@@ -1,0 +1,92 @@
+/* Mobile-first UI refinements for «Мой стол». Load after the base styles. */
+:root {
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  color: #203c31;
+  background: #f4f8f3;
+  -webkit-text-size-adjust: 100%;
+  accent-color: #286a4a;
+}
+body { min-width: 280px; background: #f4f8f3; }
+main {
+  width: 100%;
+  max-width: 640px;
+  padding: max(24px, env(safe-area-inset-top)) 18px calc(100px + env(safe-area-inset-bottom));
+}
+h1 { font-size: clamp(1.75rem, 7vw, 2rem); line-height: 1.12; letter-spacing: -.035em; }
+h2 { font-size: 1.25rem; line-height: 1.2; }
+h3 { font-size: 1.0625rem; line-height: 1.3; }
+p { overflow-wrap: anywhere; }
+.muted { color: #52695b; }
+.small { font-size: .875rem; line-height: 1.4; }
+.hero {
+  background: #dceee0;
+  border: 1px solid #cfe4d3;
+  box-shadow: 0 5px 18px rgba(30, 76, 47, .05);
+}
+.card { border-color: #dfe9df; box-shadow: 0 6px 22px rgba(25, 58, 38, .045); }
+.card > .row > h2 { margin-bottom: 0; }
+.row > * { min-width: 0; }
+button, .button, input, select { min-height: 44px; }
+button, .button { touch-action: manipulation; transition: background-color .15s ease, box-shadow .15s ease; }
+button:active, .button:active { transform: translateY(1px); }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid #dd9e3e;
+  outline-offset: 2px;
+}
+button.plain { min-width: 44px; min-height: 44px; padding: 10px; color: #245e41; }
+button.danger { color: #9d291d; }
+input, select {
+  font-size: 16px;
+  min-width: 0;
+  border-color: #b9cdbd;
+  -webkit-appearance: none;
+  appearance: none;
+}
+select {
+  padding-right: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%233b6049' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+}
+input::placeholder { color: #6c7c71; opacity: 1; }
+input[type="date"], input[type="time"] { max-width: 100%; }
+label { font-size: .875rem; line-height: 1.35; color: #284d38; }
+nav {
+  padding: 8px max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  box-shadow: 0 -4px 20px rgba(29, 59, 39, .07);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+nav button { flex: 1 1 0; max-width: 150px; min-width: 0; color: #485f50; font-size: .8125rem; white-space: nowrap; }
+nav button.active { color: #185b39; font-weight: 750; }
+.stat strong { font-size: 1.1875rem; line-height: 1.25; overflow-wrap: anywhere; }
+.stat span { display: block; font-size: .8125rem; line-height: 1.25; color: #4d6655; overflow-wrap: anywhere; }
+.tag { font-size: .8125rem; color: #285d3d; }
+.meal .tag { margin-right: 3px; }
+.meal strong, .item b, .card b { overflow-wrap: anywhere; }
+dialog {
+  width: min(94vw, 600px);
+  max-height: min(90vh, 90dvh);
+  border: 1px solid #e0eae0;
+  overscroll-behavior: contain;
+}
+dialog .inside { max-height: min(90vh, 90dvh); padding: 22px; overflow-y: auto; overscroll-behavior: contain; }
+dialog h2 { margin-bottom: 0; }
+dialog .two > div { min-width: 0; }
+.error { color: #9c2f23; }
+@media (max-width: 380px) {
+  main { padding-left: 14px; padding-right: 14px; }
+  .card, .hero { padding: 16px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .stat strong { font-size: 1.0625rem; }
+  nav button { padding: 8px 3px; font-size: .75rem; }
+  dialog .inside { padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+input[type="checkbox"] { appearance: auto; -webkit-appearance: checkbox; width: 22px !important; height: 22px; min-width: 22px; min-height: 22px; }
